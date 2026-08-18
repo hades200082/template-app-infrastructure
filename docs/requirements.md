@@ -4,7 +4,8 @@
 
 - .Net 7 SDK
 - NodeJS 18+ & NPM 9+
-- Docker (with docker compose)
+- Docker
+- [Aspire CLI](https://aspire.dev/get-started/prerequisites/)
 
 ## Required knowledge
 
@@ -12,7 +13,7 @@ To make the most from this repository it's advisable to have a good understandin
 
 ### General
 
-- Docker Compose
+- [Aspire](https://aspire.dev) (local dev orchestration)
 - Auth0
 
 ### Server

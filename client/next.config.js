@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+	output: "standalone",
 	async headers() {
 		const ContentSecurityPolicy = `
 		  default-src 'self';

@@ -10,7 +10,8 @@ Azure Service Bus, Amazon SQS, etc.
 
 This service is configured to automatically look for and use a RabbitMQ instance running locally in docker.
 
-RabbitMQ is included in the solution's [docker compose](../dev-setup/docker-compose.md) setup.
+RabbitMQ is included in the solution's [Aspire AppHost](../dev-setup/aspire.md) setup, which injects the
+connection string as the `ConnectionStrings__messaging` environment variable.
 
 In the `Infrastructure.AMQP.ServiceCollectionExtensions` class, `AddAmqp()` static method you
 can configure other transports for the production and other envrinonments as needed in the `else`

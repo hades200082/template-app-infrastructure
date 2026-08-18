@@ -19,11 +19,12 @@ public static class ServiceCollectionExtensions
             if(environment.IsEnvironment("Local"))
                 x.UsingRabbitMq((context, cfg) =>
                 {
-                    cfg.Host("localhost", "/", h =>
-                    {
-                        h.Username("guest");
-                        h.Password("guest");
-                    });
+                    // The RabbitMQ connection is supplied by the Aspire AppHost
+                    // (see server/AppHost/apphost.mts) via the ConnectionStrings__messaging env var.
+                    var messagingConnectionString = Environment.GetEnvironmentVariable("ConnectionStrings__messaging")
+                        ?? throw new InvalidOperationException("RabbitMQ connection string not found. Ensure the Aspire AppHost is running.");
+
+                    cfg.Host(new Uri(messagingConnectionString));
                     cfg.ConfigureEndpoints(context, new KebabCaseEndpointNameFormatter("queue-",false));
 
                     // Ensure Exchanges are named without reference to C# namespaces

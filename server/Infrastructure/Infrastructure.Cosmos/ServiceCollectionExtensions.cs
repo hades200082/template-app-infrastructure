@@ -32,12 +32,21 @@ public static class ServiceCollectionExtensions
             if (string.IsNullOrWhiteSpace(projectName))
                 throw new EnvironmentConfigurationException("'ProjectName' must be set in host configuration.");
 
+            // The Cosmos DB emulator's endpoint/key are supplied by the Aspire AppHost
+            // (see server/AppHost/apphost.mts) via the ConnectionStrings__cosmos-db env var.
+            var cosmosConnectionString = Environment.GetEnvironmentVariable("ConnectionStrings__cosmos-db")
+                ?? throw new EnvironmentConfigurationException("Cosmos DB connection string not found. Ensure the Aspire AppHost is running.");
+
+            var cosmosConnectionProperties = cosmosConnectionString
+                .Split(';', StringSplitOptions.RemoveEmptyEntries)
+                .Select(part => part.Split('=', 2))
+                .ToDictionary(part => part[0], part => part[1]);
+
             services.AddOptions<CosmosOptions>()
                 .Configure(c =>
                 {
-                    c.AccountEndpoint = "https://localhost:8081";
-                    c.AccountKey =
-                    "C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==";
+                    c.AccountEndpoint = cosmosConnectionProperties["AccountEndpoint"];
+                    c.AccountKey = cosmosConnectionProperties["AccountKey"];
                     c.DatabaseId = $"{projectName}Database";
                     c.ContainerName = $"{projectName}Container";
                 })

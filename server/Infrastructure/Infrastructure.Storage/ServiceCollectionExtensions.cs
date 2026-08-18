@@ -38,9 +38,13 @@ public static class ServiceCollectionExtensions
         }
         else
         {
-            // If we're running locally let's ensure we're connecting to local services
+            // The Azurite emulator connection string is supplied by the Aspire AppHost
+            // (see server/AppHost/apphost.mts) via the ConnectionStrings__storage env var.
             services.AddSingleton<BlobServiceClient>(_ =>
-                new BlobServiceClient("DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://127.0.0.1:10000/devstoreaccount1;QueueEndpoint=http://127.0.0.1:10001/devstoreaccount1;TableEndpoint=http://127.0.0.1:10002/devstoreaccount1;")
+                new BlobServiceClient(
+                    Environment.GetEnvironmentVariable("ConnectionStrings__storage")
+                        ?? throw new EnvironmentConfigurationException("Storage connection string not found. Ensure the Aspire AppHost is running.")
+                )
             );
         }
 
