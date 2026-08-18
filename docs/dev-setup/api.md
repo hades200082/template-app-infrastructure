@@ -6,19 +6,25 @@ Before attempting to run the API there a few requirements.
 
 ### 1 - Ensure the local services are running
 
-See: [Running the local services](./docker-compose.md)
+The API is normally started as part of the Aspire AppHost — see
+[Running local development with Aspire](./aspire.md). `aspire start` brings up Cosmos DB, Azurite,
+RabbitMQ, and the API together with the required environment variables already injected.
 
 ### 2 - Set your local appSettings
 
 The appSettings.Local.json file should be configured with the general project appSettings as 
 needed for local development and committed to the git repo.
 
-Any per-developer appSettings should be configured by the individual developer using user secrets.
+Any per-developer appSettings should be configured by the individual developer using user secrets,
+or as an [Aspire parameter](./aspire.md#first-run-secret-parameters) in the AppHost.
 
 ## Starting the API
 
-Open the `server` solution in visual Studio or Jetbrains Rider and run 
-the "Api.Host: https" runtime configuration.
+Normally you start the API as part of `aspire start` (see [Aspire dev setup](./aspire.md)).
+
+To run/debug the API on its own instead, open the `server` solution in Visual Studio or JetBrains Rider
+and run the "Api.Host: https" runtime configuration — but note it will fall back to whatever local
+service configuration `appsettings.Local.json` provides rather than the AppHost-injected values.
 
 > ***Note:** Swagger is configured in the `API.Host` project to provide ReDoc documentation.*
 >

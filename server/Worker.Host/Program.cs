@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseLogging();
 
 builder.Services.AddCosmos(builder.Configuration.GetSection(CosmosOptions.ConfigurationSectionName), builder.Environment);
+builder.Services.AddChangeFeedProcessor();
 builder.Services.AddAmqp(builder.Environment, builder.Configuration.GetConnectionString("AzureServiceBus"));
 builder.Services.AddSingleton<IChangeFeedHandler, ChangeFeedHandler>();
 

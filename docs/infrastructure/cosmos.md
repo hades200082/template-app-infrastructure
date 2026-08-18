@@ -4,7 +4,8 @@
 
 The CosmosDB integration is pre-configured to automatically connect to the local Cosmos DB emulator running in Docker.
 
-Use docker compose to spin up the required services.
+Use the [Aspire AppHost](../dev-setup/aspire.md) (`aspire start`) to spin up the required services — it
+injects the emulator's endpoint and account key as environment variables.
 
 For non-local environments, configure appSettings as follows:
 
